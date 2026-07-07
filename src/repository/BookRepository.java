@@ -15,7 +15,6 @@ public class BookRepository {
 
     public int create(Book book) {
         String insertQuery = "INSERT INTO book(title , author , price , stock) VALUES (? , ? , ? , ?) ";
-
         try {
             byte var12;
             try (Connection connection = this.databaseConnection.getConnection()) {
@@ -126,5 +125,9 @@ public class BookRepository {
         Connection connection = this.databaseConnection.getConnection();
         String insertQuery = "SELECT * FROM book ";
         connection.prepareStatement(insertQuery);
+    }
+
+    public Book searchBookById(int id){
+
     }
 }
